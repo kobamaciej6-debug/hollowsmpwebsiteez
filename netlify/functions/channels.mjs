@@ -3,9 +3,9 @@
 // To add or remove a protagonist, edit this list. If auto-detection ever fails for one,
 // paste their channel ID (starts with UC...) into channelId.
 const CREATORS = [
-  { name: "Fariks",       handle: "fariks13" },
-  { name: "Rewolwerixxx", handle: "Rewolwerixxx" },
-  { name: "L3V3L_MC",     handle: "l3v3lmc" },
+  { name: "Fariks",       handle: "fariks13",     channelId: "UC8b_hca7id_88TazmGWZuoA" },
+  { name: "Rewolwerixxx", handle: "Rewolwerixxx", channelId: "UCMBfO6tX3uEViEy2yD58Q-w" },
+  { name: "L3V3L_MC",     handle: "l3v3lmc",      channelId: "UCqE4oWRwppfGhrrcrzeqfnw" },
 ];
 
 const UA =
@@ -63,7 +63,8 @@ async function loadCreator(c) {
     error: null,
   };
   try {
-    const page = await getChannelPage(c.handle);
+    // Avatar lookup is best-effort; uploads still load from the pinned channel ID if it fails.
+    const page = await getChannelPage(c.handle).catch(() => ({ id: null, avatar: null }));
     out.avatar = page.avatar;
     const id = c.channelId || page.id;
     if (!id) throw new Error("channel id not found");
